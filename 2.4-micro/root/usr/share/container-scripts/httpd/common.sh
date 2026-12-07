@@ -1,11 +1,17 @@
 # Set of functions used in other scripts
 
-if [ "x$PLATFORM" == "xel8" ]; then
+if head "/etc/redhat-release" | grep -q "^Red Hat Enterprise Linux release 8"; then
   HTTPCONF_LINENO=154
-elif [ "x$PLATFORM" == "xel9" ]; then
+elif head "/etc/redhat-release" | grep -q "^CentOS Stream release 10"; then
+  HTTPCONF_LINENO=156
+elif head "/etc/redhat-release" | grep -q "^Fedora"; then
+  HTTPCONF_LINENO=156
+elif [ "x$PLATFORM" == "xel9" ];  then
+  HTTPCONF_LINENO=156
+elif [ "x$PLATFORM" == "xel10" ];  then
   HTTPCONF_LINENO=156
 else
-  HTTPCONF_LINENO=156
+  HTTPCONF_LINENO=151
 fi
 
 gen_ssl_certs() {
@@ -53,8 +59,8 @@ root@${fqdn}
 EOF
    fi
 
-   chmod 640 ${sslcert}
-   chmod 640 ${sslkey}
+   chmod 640 "${sslcert}"
+   chmod 640 "${sslkey}"
 }
 
 config_general() {
@@ -128,7 +134,7 @@ function get_matched_files() {
   default_dir="$2"
   files_matched="$3"
   find "$default_dir" -maxdepth 1 -type f -name "$files_matched" -printf "%f\n"
-  [ -d "$custom_dir" ] && find "$custom_dir" -maxdepth 1 -type f -name "$files_matched" -printf "%f\n"
+  [ -d "$custom_dir" ] && find "$custom_dir" -maxdepth 10 -type f -name "$files_matched" -printf "%p\n"
 }
 
 # process_extending_files process extending files in $1 and $2 directories
@@ -141,8 +147,8 @@ function process_extending_files() {
   while read filename ; do
     echo "=> sourcing $filename ..."
     # Custom file is prefered
-    if [ -f $custom_dir/$filename ]; then
-      source $custom_dir/$filename
+    if [ -f $filename ]; then
+      source $filename
     elif [ -f $default_dir/$filename ]; then 
       source $default_dir/$filename
     fi
