@@ -9,3 +9,12 @@ DOCKER_BUILD_CONTEXT = ..
 .PHONY: $(shell test -f common/common.mk || echo >&2 'Please do "git submodule update --init" first.')
 
 include common/common.mk
+generate:
+	for version in $(VERSIONS) ; do \
+		case $$version in \
+			*-micro) \
+				common/generator.py -v $$version -m manifest-micro.yml -s specs/multispec.yml ;; \
+			*) \
+				common/generator.py -v $$version -m manifest.yml -s specs/multispec.yml ;; \
+		esac ; \
+	done
