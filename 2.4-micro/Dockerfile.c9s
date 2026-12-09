@@ -39,7 +39,6 @@ LABEL summary="${SUMMARY}" \
       io.openshift.expose-services="8080:http,8443:https" \
       io.openshift.tags="builder,${NAME},${NAME}-${HTTPD_SHORT_VERSION}" \
       name="sclorg/${NAME}-${HTTPD_SHORT_VERSION}-micro-c9s" \
-      version="1" \
       usage="s2i build https://github.com/sclorg/httpd-container.git --context-dir=examples/sample-test-app/ sclorg/${NAME}-${HTTPD_SHORT_VERSION}-micro-c9s sample-server" \
       maintainer="SoftwareCollections.org <sclorg@redhat.com>"
 
@@ -60,9 +59,9 @@ ENV HTTPD_CONTAINER_SCRIPTS_PATH=/usr/share/container-scripts/httpd/ \
     HTTPD_DATA_ORIG_PATH=/var/www \
     HTTPD_LOG_PATH=/var/log/httpd
 
-COPY ${HTTPD_VERSION}-micro/s2i/bin/ ${STI_SCRIPTS_PATH}
-COPY ${HTTPD_VERSION}-micro/root /
-COPY ${HTTPD_VERSION}-micro/core-scripts/usr /usr
+COPY 2.4-micro/s2i/bin/ ${STI_SCRIPTS_PATH}
+COPY 2.4-micro/root /
+COPY 2.4-micro/core-scripts/usr /usr
 
 WORKDIR ${HOME}
 
@@ -74,9 +73,5 @@ RUN useradd -u 1001 -r -g 0 -d ${HOME} -c "Default Application User" default && 
 
 USER 1001
 
-# Not using VOLUME statement since it's not working in OpenShift Online:
-# https://github.com/sclorg/httpd-container/issues/30
-# VOLUME ["${HTTPD_DATA_PATH}"]
-# VOLUME ["${HTTPD_LOG_PATH}"]
 
 CMD ["/usr/bin/run-httpd"]

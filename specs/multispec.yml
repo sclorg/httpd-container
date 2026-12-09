@@ -1,0 +1,167 @@
+version: 1
+
+specs:
+  distroinfo:
+    rhel8:
+      distros:
+        - rhel-8-x86_64
+      s2i_base: ubi8/s2i-core
+      org: "ubi8"
+      prod: "rhel8"
+      img_name: "{{ spec.org }}/httpd-{{ spec.short }}"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session mod_security mod_auth_mellon sscg"
+      module_enable: "yum -y module enable httpd:$HTTPD_VERSION"
+      redhat_component: "httpd-{{ spec.short }}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "{{ spec.org }}/httpd-{{ spec.short }}"
+      log_path: "/var/log/httpd24"
+
+    rhel9:
+      distros:
+        - rhel-9-x86_64
+      s2i_base: ubi9/s2i-core
+      org: "ubi9"
+      prod: "rhel9"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session mod_security mod_auth_mellon sscg"
+      redhat_component: "${NAME}-${HTTPD_SHORT_VERSION}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}"
+      log_path: "/var/log/httpd24"
+
+    rhel10:
+      distros:
+        - rhel-10-x86_64
+      s2i_base: ubi10/s2i-core
+      org: "ubi10"
+      prod: "rhel10"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session sscg"
+      redhat_component: "${NAME}-${HTTPD_SHORT_VERSION}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}"
+      log_path: "/var/log/httpd24"
+
+    c9s:
+      distros:
+        - centos-stream-9-x86_64
+      s2i_base: quay.io/sclorg/s2i-core-c9s
+      org: "sclorg"
+      prod: "c9s"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      base_image_tag: "c9s"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session mod_security mod_auth_mellon sscg"
+      redhat_component: "${NAME}-${HTTPD_SHORT_VERSION}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "quay.io/{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      micro_build_base: "quay.io/centos/centos:stream9"
+      micro_releasever: "9"
+      micro_pkgs: "httpd-core mod_ssl findutils hostname nss_wrapper-libs redhat-logos-httpd"
+      micro_platform: "el9"
+      micro_img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-micro-{{ spec.prod }}"
+      log_path: "/var/log/httpd24"
+
+    c9s-micro:
+      distros:
+        - centos-stream-9-x86_64
+      s2i_base: quay.io/sclorg/s2i-core-c9s
+      org: "sclorg"
+      prod: "c9s"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      base_image_tag: "c9s"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session mod_security mod_auth_mellon sscg"
+      redhat_component: "${NAME}-${HTTPD_SHORT_VERSION}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "quay.io/{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      micro_build_base: "quay.io/centos/centos:stream9"
+      micro_releasever: "9"
+      micro_pkgs: "httpd-core mod_ssl findutils hostname nss_wrapper-libs redhat-logos-httpd"
+      micro_platform: "el9"
+      micro_img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-micro-{{ spec.prod }}"
+      log_path: "/var/log/httpd24"
+
+    c10s:
+      distros:
+        - centos-stream-10-x86_64
+      s2i_base: quay.io/sclorg/s2i-core-c10s
+      org: "sclorg"
+      prod: "c10s"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      base_image_tag: "c10s"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session sscg"
+      redhat_component: "${NAME}-${HTTPD_SHORT_VERSION}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "quay.io/{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      micro_build_base: "quay.io/centos/centos:stream10-development"
+      micro_releasever: "10"
+      micro_pkgs: "httpd-core mod_ssl findutils hostname nss_wrapper-libs redhat-logos-httpd"
+      micro_platform: "el10"
+      micro_img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-micro-{{ spec.prod }}"
+      log_path: "/var/log/httpd24"
+
+
+    c10s-micro:
+      distros:
+        - centos-stream-10-x86_64
+      s2i_base: quay.io/sclorg/s2i-core-c10s
+      org: "sclorg"
+      prod: "c10s"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      base_image_tag: "c10s"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session sscg"
+      redhat_component: "${NAME}-${HTTPD_SHORT_VERSION}-container"
+      license_terms: "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+      usage_image: "quay.io/{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-{{ spec.prod }}"
+      micro_build_base: "quay.io/centos/centos:stream10-development"
+      micro_releasever: "10"
+      micro_pkgs: "httpd-core mod_ssl findutils hostname nss_wrapper-libs redhat-logos-httpd"
+      micro_platform: "el10"
+      micro_img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-micro-{{ spec.prod }}"
+      log_path: "/var/log/httpd24"
+
+    fedora42:
+      distros:
+        - fedora-42-x86_64
+      s2i_base: quay.io/fedora/s2i-core
+      org: "fedora"
+      prod: "fedora"
+      img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}"
+      base_image_tag: "42"
+      pkgs: "gettext hostname nss_wrapper-libs httpd mod_ssl mod_ldap mod_session mod_security sscg"
+      redhat_component: "${NAME}"
+      license_terms: ""
+      usage_image: "quay.io/{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}"
+      micro_build_base: "quay.io/fedora/fedora:42"
+      micro_releasever: "42"
+      micro_pkgs: "httpd-core mod_ssl findutils hostname nss_wrapper-libs fedora-logos-httpd"
+      micro_platform: "fedora"
+      micro_use_host_config: true
+      micro_img_name: "{{ spec.org }}/${NAME}-${HTTPD_SHORT_VERSION}-micro"
+      log_path: "/var/log/httpd"
+
+  version:
+    "2.4":
+      version: "2.4"
+      short: "24"
+
+    "2.4-micro":
+      version: "2.4"
+      short: "24"
+      suffix: "-micro"
+
+matrix:
+  include:
+    - version: "2.4"
+      distros:
+        - rhel-8-x86_64
+        - rhel-9-x86_64
+        - rhel-10-x86_64
+        - centos-stream-9-x86_64
+        - centos-stream-10-x86_64
+        - fedora-42-x86_64
+
+    - version: "2.4-micro"
+      distros:
+        - centos-stream-9-x86_64
+        - centos-stream-10-x86_64
+        - fedora-42-x86_64
